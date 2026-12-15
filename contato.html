@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Instituto Lamed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --dourado: #D4AF37; --dourado-claro: #F5D77F; --dourado-escuro: #AA8A22; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fff; color: #0f172a; line-height: 1.6; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+        
+        .header { position: sticky; top: 0; z-index: 1000; background: #080f1e; box-shadow: 0 4px 25px rgba(0,0,0,0.25); }
+        .header-top { position: relative; padding: 20px 0; display: flex; justify-content: center; align-items: center; overflow: hidden; background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 50%, #0a192f 100%); border-bottom: 1px solid rgba(212,175,55,0.35); min-height: 150px; }
+        .header-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover; z-index: 0; opacity: 0.85; pointer-events: none; }
+        .header-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,25,47,0.55) 0%, rgba(15,40,80,0.30) 50%, rgba(10,25,47,0.55) 100%); z-index: 1; }
+        .logo-area { position: relative; z-index: 2; display: inline-block; transition: transform 0.3s ease; }
+        .logo-area:hover { transform: scale(1.03); }
+        .logo-area img { height: 115px; width: auto; max-width: 100%; object-fit: contain; display: block; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.55)); }
+        .header-nav-bar { background-color: #080f1e; border-top: 3px solid var(--dourado); padding: 13px 0; }
+        .nav-menu { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .nav-menu a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 10px; transition: color 0.3s; }
+        .nav-menu a:hover { color: var(--dourado-claro); }
+        .nav-sep { color: rgba(212,175,55,0.6); font-weight: 300; user-select: none; }
+        .nav-menu a.nav-aluno { background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 100%); color: #080f1e !important; padding: 6px 16px; border-radius: 6px; font-weight: 800; box-shadow: 0 0 12px rgba(212,175,55,0.45); }
+
+        main { padding: 80px 0; min-height: 65vh; }
+        .page-title { font-size: 2.6rem; font-weight: 800; margin-bottom: 40px; text-align: center; }
+        .contact-box { max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 40px; border-radius: 16px; border: 1px solid #e2e8f0; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+        .btn-gold { width: 100%; background: linear-gradient(135deg, #D4AF37, #F5D77F); color: #080f1e; font-weight: 800; padding: 14px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+
+        .footer { background-color: #040812; border-top: 2px solid rgba(212,175,55,0.3); padding: 50px 0 30px; color: #94a3b8; font-size: 0.88rem; text-align: center; }
+        .footer-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+        .footer-logo { height: 85px; width: auto; object-fit: contain; filter: drop-shadow(0 0 15px rgba(212,175,55,0.35)); transition: transform 0.3s; }
+        .footer-logo:hover { transform: scale(1.05); }
+        .footer-divider { width: 80px; height: 2px; background-color: var(--dourado); opacity: 0.5; }
+        .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--dourado-claro); }
+        @media (max-width: 768px) { .logo-area img { height: 75px; } .nav-sep { display: none; } .nav-menu { gap: 8px; } .nav-menu a { font-size: 0.8rem; padding: 4px 6px; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <video class="header-video" autoplay loop muted playsinline><source src="img/espaco.mp4" type="video/mp4"></video>
+            <div class="header-overlay"></div>
+            <a href="index.html" class="logo-area"><img src="img/Logo 3D.png" alt="Instituto Lamed"></a>
+        </div>
+        <div class="header-nav-bar">
+            <div class="container">
+                <nav class="nav-menu">
+                    <a href="index.html">Início</a><span class="nav-sep">|</span>
+                    <a href="quem-somos.html">Quem Somos</a><span class="nav-sep">|</span>
+                    <a href="cursos.html">Cursos e Produtos</a><span class="nav-sep">|</span>
+                    <a href="livros.html">Livros</a><span class="nav-sep">|</span>
+                    <a href="biografia.html">Biografia</a><span class="nav-sep">|</span>
+                    <a href="contato.html" style="color: var(--dourado-claro);">Contato</a><span class="nav-sep">|</span>
+                    <a href="sac.html">SAC</a><span class="nav-sep">|</span>
+                    <a href="area-aluno.html" class="nav-aluno">Área do Aluno</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Fale Conosco</h1>
+        <div class="contact-box">
+            <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+                <div class="form-group">
+                    <label>Nome Completo*</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mail*</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensagem*</label>
+                    <textarea class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-gold">Enviar Mensagem</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" title="Início"><img src="img/Logo 3D.png" alt="Instituto Lamed" class="footer-logo"></a>
+            <div class="footer-divider"></div>
+            <div><strong style="color:#fff; font-size:1rem;">INSTITUTO LAMED</strong><br>© Todos os direitos reservados.<br>institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus</div>
+            <div class="footer-links">
+                <a href="index.html">Início</a><a href="quem-somos.html">Quem Somos</a><a href="cursos.html">Cursos e Produtos</a><a href="livros.html">Livros</a><a href="biografia.html">Biografia</a><a href="contato.html">Contato</a><a href="sac.html">SAC</a><a href="area-aluno.html">Área do Aluno</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
