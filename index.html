@@ -1007,4 +1007,27 @@
                 © Todos os direitos reservados.<br>
                 institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus
             </div>
-            <div class="
+            <div class="footer-links">
+                <a href="quem-somos.html">Quem Somos</a>
+                <a href="cursos.html">Cursos e Produtos</a>
+                <a href="livros.html">Livros</a>
+                <a href="biografia.html">Biografia</a>
+                <a href="contato.html">Contato</a>
+                <a href="sac.html">SAC</a>
+                <a href="area-aluno.html">Área do Aluno</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT SIMPLES PARA O FAQ -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
