@@ -56,13 +56,13 @@ body {
 .logo-area {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 24px;
     text-decoration: none;
 }
 
 .logo-area img {
-    height: 54px;
-    border-radius: 6px;
+    height: 108px;
+    border-radius: 12px;
 }
 
 .logo-text-fallback {
