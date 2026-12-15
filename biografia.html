@@ -8,15 +8,168 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Garantia extra de estilo para o topo e rodapé */
+        :root {
+            --dourado: #D4AF37;
+            --dourado-claro: #F5D77F;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* TOPO */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .header-top {
+            background-color: #fdfbf7;
+            padding: 16px 0;
+            border-bottom: 1px solid #eae4d7;
+            text-align: center;
+        }
+        .logo-area img {
+            height: 120px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        /* BARRA DE MENU */
+        .header-nav-bar {
+            background-color: #080f1e;
+            border-top: 3px solid var(--dourado);
+            padding: 13px 0;
+        }
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .nav-menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+        }
+        .nav-menu a:hover {
+            color: var(--dourado-claro);
+        }
+        .nav-sep {
+            color: rgba(212, 175, 55, 0.6);
+        }
+        .nav-menu a.nav-aluno {
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 100%);
+            color: #080f1e !important;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+        /* CONTEÚDO */
+        .bio-content {
+            padding: 80px 24px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .bio-content img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            border: 3px solid var(--dourado);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .bio-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .bio-text p {
+            color: #475569;
+            font-size: 1.08rem;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4AF37 0%, #F5D77F 100%);
+            color: #080f1e;
+            font-weight: 800;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+        /* RODAPÉ COM LOGO 3D */
+        .footer {
+            background-color: #040812;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 50px 0 30px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .footer-logo {
+            height: 85px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.35));
+        }
+        .footer-divider {
+            width: 80px;
+            height: 2px;
+            background-color: var(--dourado);
+            opacity: 0.5;
+        }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .footer-links a:hover {
+            color: var(--dourado-claro);
+        }
+    </style>
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- TOPO COM LOGO 3D -->
     <header class="header">
         <div class="header-top">
-            <div class="container header-top-container">
+            <div class="container">
                 <a href="index.html" class="logo-area">
-                    <img src="img/logo lamed.png" alt="Instituto Lamed">
+                    <img src="img/Logo 3D.png" alt="Instituto Lamed">
                 </a>
             </div>
         </div>
@@ -29,7 +182,7 @@
                     <span class="nav-sep">|</span>
                     <a href="livros.html">Livros</a>
                     <span class="nav-sep">|</span>
-                    <a href="biografia.html" style="color: var(--dourado-claro);">Biografia</a>
+                    <a href="biografia.html" style="color: #F5D77F;">Biografia</a>
                     <span class="nav-sep">|</span>
                     <a href="contato.html">Contato</a>
                     <span class="nav-sep">|</span>
@@ -42,43 +195,30 @@
     </header>
 
     <!-- CONTEÚDO DA BIOGRAFIA -->
-    <main class="container" style="padding: 80px 24px; min-height: 65vh;">
-        <div class="center-header" style="margin-bottom: 40px;">
-            <span class="tag-orange-gold">CONHEÇA O AUTOR</span>
-            <h2>Biografia de Luiz Curvelo</h2>
-            <p>Trajetória acadêmica, ministerial e jurídica.</p>
-        </div>
-
-        <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; max-width: 1000px; margin: 0 auto;">
-            <div style="flex: 1; min-width: 280px;">
-                <img src="img/Luiz.jpeg" alt="Luiz Flávio Curvelo de Jesus" style="width: 100%; border-radius: 20px; border: 3px solid var(--dourado); box-shadow: 0 15px 35px rgba(0,0,0,0.15);">
-            </div>
-            <div style="flex: 1.5; min-width: 300px;">
-                <p style="color: #475569; font-size: 1.08rem; margin-bottom: 18px;">
-                    <strong>Luiz Flávio Curvelo de Jesus</strong> desenvolve atividades ligadas ao ensino teológico, à atuação ministerial e à produção de textos sobre temas religiosos e jurídicos.
-                </p>
-                <p style="color: #475569; font-size: 1.08rem; margin-bottom: 18px;">
-                    Concluiu graduação em Teologia em 2015 pela Faculdade Teológica de Ciências Humanas e Sociais Logos, cursou bacharelado em Teologia na FAETEL e iniciou graduações em Direito e Ciências Contábeis. Atua como evangelista na Comunidade Evangélica Jerusalém em Cristo, em São Paulo.
-                </p>
-                <p style="color: #475569; font-size: 1.08rem; margin-bottom: 28px;">
-                    Sua trajetória de estudos reúne teologia, hebraico bíblico, história do cristianismo, propriedade intelectual e áreas do Direito, com especial atenção à proteção de dados pessoais.
-                </p>
+    <main class="container">
+        <div class="bio-content">
+            <img src="img/Luiz.jpeg" alt="Luiz Flávio Curvelo de Jesus">
+            <div class="bio-text">
+                <h1 style="font-size: 2.5rem; margin-bottom: 20px; color: #0f172a;">Biografia de Luiz Curvelo</h1>
+                <p><strong>Luiz Flávio Curvelo de Jesus</strong> desenvolve atividades ligadas ao ensino teológico, à atuação ministerial e à produção de textos sobre temas religiosos e jurídicos.</p>
+                <p>Concluiu graduação em Teologia em 2015 pela Faculdade Teológica de Ciências Humanas e Sociais Logos, cursou bacharelado em Teologia na FAETEL e iniciou graduações em Direito e Ciências Contábeis. Atua como evangelista na Comunidade Evangélica Jerusalém em Cristo, em São Paulo.</p>
+                <p>Sua trajetória de estudos reúne teologia, hebraico bíblico, história do cristianismo, propriedade intelectual e áreas do Direito, com especial atenção à proteção de dados pessoais.</p>
                 <a href="index.html" class="btn-gold">← Voltar para o Início</a>
             </div>
         </div>
     </main>
 
-    <!-- FOOTER COM LOGO 3D -->
+    <!-- RODAPÉ COM LOGO 3D -->
     <footer class="footer">
         <div class="container footer-content">
             <a href="index.html" title="Voltar para o Início">
-                <img src="img/logo lamed.png" alt="Instituto Lamed" class="footer-logo">
+                <img src="img/Logo 3D.png" alt="Instituto Lamed" class="footer-logo">
             </a>
             <div class="footer-divider"></div>
-            <div class="footer-info">
-                <strong style="color: #fff; font-size: 1rem;">INSTITUTO LAMED</strong>
-                <span>© Todos os direitos reservados.</span>
-                <span>institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus</span>
+            <div>
+                <strong style="color: #fff; font-size: 1rem;">INSTITUTO LAMED</strong><br>
+                © Todos os direitos reservados.<br>
+                institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus
             </div>
             <div class="footer-links">
                 <a href="quem-somos.html">Quem Somos</a>
