@@ -724,50 +724,66 @@ body {
     flex-wrap: wrap;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER COM LOGO 3D CENTRALIZADA
+   ========================================= */
 .footer {
     background-color: #040812;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 30px 0;
-    color: #64748b;
+    border-top: 2px solid rgba(212, 175, 55, 0.3);
+    padding: 50px 0 30px;
+    color: #94a3b8;
     font-size: 0.88rem;
 }
 
-.footer-container {
+.footer-content {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    height: 90px; /* Logo 3D no rodapé */
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.35));
+    transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.05);
+}
+
+.footer-divider {
+    width: 80px;
+    height: 2px;
+    background-color: var(--dourado);
+    opacity: 0.5;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-links {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
+    justify-content: center;
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 992px) {
-    .hero-grid, .modular-grid {
-        grid-template-columns: 1fr;
-    }
-    .lines-grid {
-        grid-template-columns: 1fr;
-    }
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-    .floating-location-badge {
-        right: 10px;
-    }
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
 }
 
-@media (max-width: 768px) {
-    .nav-menu {
-        display: none;
-    }
-    .mini-cards-grid {
-        grid-template-columns: 1fr;
-    }
-    .hero h1 {
-        font-size: 2rem;
-    }
-    .modular-content h2, .center-header h2, .cta-dark h2 {
-        font-size: 1.9rem;
-    }
+.footer-links a:hover {
+    color: var(--dourado-claro);
 }
