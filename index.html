@@ -3,29 +3,759 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instituto Lamed | Ensino Teológico e Jurídico</title>
+    <title>Instituto Lamed | Conhecimento que Transforma</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Link para o CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --bg-dark: #080f1e;
+            --bg-dark-secondary: #0f1a2f;
+            --dourado: #D4AF37;
+            --dourado-claro: #F5D77F;
+            --dourado-escuro: #AA8A22;
+            --branco: #ffffff;
+            --texto-claro: #cbd5e1;
+            --texto-escuro: #0f172a;
+            --texto-cinza: #475569;
+            --borda-suave: #e2e8f0;
+            --fonte: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte);
+            background-color: var(--branco);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* =========================================
+           HEADER: TOPO COM LOGO 3D + BARRA DE MENU
+           ========================================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(8, 15, 30, 0.08);
+        }
+
+        .header-top {
+            background-color: #fdfbf7;
+            padding: 16px 0;
+            border-bottom: 1px solid #eae4d7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-area img {
+            height: 110px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header-nav-bar {
+            background-color: #080f1e;
+            border-top: 3px solid var(--dourado);
+            padding: 13px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--dourado-claro);
+        }
+
+        .nav-sep {
+            color: rgba(212, 175, 55, 0.6);
+            font-weight: 300;
+            user-select: none;
+        }
+
+        .nav-menu a.nav-aluno {
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 100%);
+            color: #080f1e !important;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+        }
+
+        .nav-menu a.nav-aluno:hover {
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.9);
+        }
+
+        /* =========================================
+           BOTÃO DOURADO COM BRILHO
+           ========================================= */
+        .btn-gold {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 50%, var(--dourado) 100%);
+            color: #080f1e !important;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 18px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.85), 0 0 15px rgba(245, 215, 127, 0.6);
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine-anim 3.2s infinite;
+        }
+
+        @keyframes shine-anim {
+            0% { left: -120%; }
+            25% { left: 140%; }
+            100% { left: 140%; }
+        }
+
+        .btn-dark-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #0f172a;
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 16px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-dark-outline:hover {
+            background-color: var(--dourado);
+            color: #080f1e !important;
+        }
+
+        /* =========================================
+           HERO (SEM FORMULÁRIO - CENTRALIZADO)
+           ========================================= */
+        .hero {
+            background: radial-gradient(circle at 50% 20%, #1e293b 0%, #080f1e 65%);
+            padding: 90px 0 100px;
+            color: var(--branco);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--dourado-claro);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .gold-text {
+            color: var(--dourado) !important;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--texto-claro);
+            margin: 0 auto 36px;
+            max-width: 680px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dourado);
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .stat-text strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--branco);
+            text-transform: uppercase;
+        }
+
+        .stat-text span {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* =========================================
+           SEÇÃO 2: FORMAÇÃO E O AUTOR
+           ========================================= */
+        .modular-section {
+            padding: 100px 0;
+            background-color: var(--branco);
+        }
+
+        .modular-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .modular-image-wrapper {
+            position: relative;
+        }
+
+        .modular-image {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            display: block;
+        }
+
+        .floating-location-badge {
+            position: absolute;
+            bottom: -24px;
+            right: -15px;
+            background-color: #0f172a;
+            color: #fff;
+            padding: 18px 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .pin-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--dourado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .floating-location-badge strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .floating-location-badge span {
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .tag-orange-gold {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: #8c6d14;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .modular-content h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .modular-content p {
+            color: var(--texto-cinza);
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+        .mini-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 30px 0 34px;
+        }
+
+        .mini-card {
+            background: #f8fafc;
+            border: 1px solid var(--borda-suave);
+            border-radius: 14px;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        .mini-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.18);
+            color: #9a7b1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 12px;
+        }
+
+        .mini-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .mini-card span {
+            font-size: 0.78rem;
+            color: var(--texto-cinza);
+        }
+
+        /* =========================================
+           SEÇÃO 3: LINHAS DE ATUAÇÃO / CURSOS
+           ========================================= */
+        .lines-section {
+            padding: 90px 0;
+            background-color: #ffffff;
+        }
+
+        .center-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 55px;
+        }
+
+        .center-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .center-header p {
+            color: var(--texto-cinza);
+            font-size: 1.05rem;
+        }
+
+        .lines-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .line-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .line-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .line-card-top {
+            height: 190px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 18px;
+        }
+
+        .line-card-top::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8,15,30,0.9) 0%, rgba(8,15,30,0.1) 60%);
+        }
+
+        .line-badge {
+            position: relative;
+            z-index: 2;
+            background: var(--dourado);
+            color: #080f1e;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .line-title-overlay {
+            position: absolute;
+            bottom: 16px;
+            left: 18px;
+            right: 18px;
+            z-index: 2;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .line-card-body {
+            padding: 26px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .line-focus {
+            color: #9a7b1c;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .line-card-body p {
+            color: var(--texto-cinza);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            flex: 1;
+        }
+
+        .tags-area {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+
+        .tags-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-pill {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        /* =========================================
+           SEÇÃO 4: FAQ
+           ========================================= */
+        .faq-section {
+            padding: 80px 0 100px;
+            background-color: #ffffff;
+        }
+
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 26px;
+            text-align: left;
+            font-family: var(--fonte);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-icon {
+            color: var(--dourado-escuro);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 26px;
+            color: var(--texto-cinza);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 240px;
+            padding: 0 26px 22px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* =========================================
+           SEÇÃO 5: CTA FINAL
+           ========================================= */
+        .cta-dark {
+            background-color: #080f1e;
+            padding: 110px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-dark h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .cta-dark p {
+            color: #94a3b8;
+            font-size: 1.15rem;
+            max-width: 660px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================
+           FOOTER COM LOGO 3D
+           ========================================= */
+        .footer {
+            background-color: #040812;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 50px 0 30px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .footer-logo {
+            height: 85px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.35));
+            transition: transform 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-divider {
+            width: 80px;
+            height: 2px;
+            background-color: var(--dourado);
+            opacity: 0.5;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--dourado-claro);
+        }
+
+        /* =========================================
+           RESPONSIVIDADE
+           ========================================= */
+        @media (max-width: 992px) {
+            .modular-grid {
+                grid-template-columns: 1fr;
+            }
+            .lines-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .floating-location-badge {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-area img {
+                height: 75px;
+            }
+            .nav-sep {
+                display: none;
+            }
+            .nav-menu {
+                gap: 8px;
+            }
+            .nav-menu a {
+                font-size: 0.8rem;
+                padding: 4px 6px;
+            }
+            .mini-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .modular-content h2, .center-header h2, .cta-dark h2 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- TOPO COM LOGO GRANDE -->
+    <!-- HEADER: LOGO 3D + MENU -->
     <header class="header">
         <div class="header-top">
-            <div class="container header-top-container">
-                <a href="index.html" class="logo-area">
-                    <img src="img/Logo 3D.png" alt="Instituto Lamed">
-                </a>
-            </div>
+            <a href="index.html" class="logo-area">
+                <img src="img/Logo 3D.png" alt="Instituto Lamed">
+            </a>
         </div>
-
-        <!-- BARRA DE MENU SEPARADA (ABAIXO DO TOPO) -->
         <div class="header-nav-bar">
             <div class="container">
                 <nav class="nav-menu">
@@ -47,10 +777,10 @@
         </div>
     </header>
 
-    <!-- HERO + FORMULÁRIO -->
-    <section class="hero" id="inscricao">
-        <div class="container hero-grid">
-            <div class="hero-left">
+    <!-- HERO CENTRALIZADO SEM FORMULÁRIO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
                 <span class="badge-pill">● Ensino Teológico, Jurídico e Proteção de Dados</span>
                 <h1>Cursos e Formação em <br><span class="gold-text">Teologia e Direito.</span></h1>
                 <p class="hero-subtitle">
@@ -74,40 +804,9 @@
                     </div>
                 </div>
 
-                <a href="#cursos" class="btn-gold">Conheça os Cursos →</a>
-            </div>
-
-            <!-- CARD BRANCO (FORMULÁRIO) -->
-            <div class="form-card">
-                <span class="form-card-tag">INFORMAÇÕES E VITRINE</span>
-                <h2>Sua formação em outro nível</h2>
-                <p class="form-desc">Cadastre-se para receber novidades, materiais e acesso aos cursos do Instituto Lamed.</p>
-
-                <form onsubmit="event.preventDefault(); alert('Cadastro realizado! Em breve entraremos em contato.');">
-                    <div class="form-group">
-                        <label>Nome*</label>
-                        <input type="text" class="form-control" required placeholder="Seu nome completo">
-                    </div>
-                    <div class="form-group">
-                        <label>Celular / WhatsApp*</label>
-                        <input type="tel" class="form-control" required placeholder="(11) 99999-9999">
-                    </div>
-                    <div class="form-group">
-                        <label>Email*</label>
-                        <input type="email" class="form-control" required placeholder="seu@email.com">
-                    </div>
-                    <div class="form-group">
-                        <label>Área de Interesse*</label>
-                        <select class="form-control" required>
-                            <option value="">Selecione</option>
-                            <option>Teologia Sistemática</option>
-                            <option>Hebraico Bíblico</option>
-                            <option>Direito e Proteção de Dados (LGPD)</option>
-                            <option>Propriedade Intelectual</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn-gold">Quero receber informações →</button>
-                </form>
+                <div>
+                    <a href="#cursos" class="btn-gold">Conheça os Cursos →</a>
+                </div>
             </div>
         </div>
     </section>
@@ -116,7 +815,6 @@
     <section class="modular-section" id="formacao">
         <div class="container modular-grid">
             <div class="modular-image-wrapper">
-                <!-- Usando a foto do autor que você colocou na pasta img -->
                 <img src="img/Luiz.jpeg" alt="Luiz Flávio Curvelo de Jesus" class="modular-image">
                 <div class="floating-location-badge">
                     <div class="pin-circle">📍</div>
@@ -155,7 +853,7 @@
                     </div>
                 </div>
 
-                <a href="#cursos" class="btn-dark-outline">Quero saber mais informações →</a>
+                <a href="biografia.html" class="btn-dark-outline">Ver Biografia Completa →</a>
             </div>
         </div>
     </section>
@@ -278,7 +976,7 @@
                         <span class="faq-icon">▼</span>
                     </button>
                     <div class="faq-answer">
-                        Basta preencher o formulário no topo da página ou entrar em contato pelos nossos canais oficiais. Nossa equipe responderá o mais breve possível.
+                        Basta entrar em contato pela página de Contato ou SAC. Nossa equipe responderá o mais breve possível.
                     </div>
                 </div>
             </div>
@@ -291,33 +989,22 @@
             <h2>Sua próxima jornada começa agora.</h2>
             <p>Conheça os cursos do Instituto Lamed e descubra qual área se conecta mais com a sua trajetória e propósito.</p>
             <div class="cta-buttons">
-                <a href="#inscricao" class="btn-gold">Quero conhecer os cursos →</a>
-                <a href="https://wa.me/" target="_blank" class="btn-dark-outline">Fale com nossa equipe</a>
+                <a href="cursos.html" class="btn-gold">Quero conhecer os cursos →</a>
+                <a href="contato.html" class="btn-dark-outline">Fale com nossa equipe</a>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER COM LOGO 3D -->
     <footer class="footer">
-        <div class="container footer-container">
+        <div class="container footer-content">
+            <a href="index.html" title="Voltar para o Início">
+                <img src="img/Logo 3D.png" alt="Instituto Lamed" class="footer-logo">
+            </a>
+            <div class="footer-divider"></div>
             <div>
-                <strong style="color: #fff;">INSTITUTO LAMED</strong> — © Todos os direitos reservados.
-            </div>
-            <div>
+                <strong style="color: #fff; font-size: 1rem;">INSTITUTO LAMED</strong><br>
+                © Todos os direitos reservados.<br>
                 institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus
             </div>
-        </div>
-    </footer>
-
-    <!-- SCRIPT SIMPLES PARA O FAQ -->
-    <script>
-        document.querySelectorAll('.faq-question').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const item = btn.parentElement;
-                item.classList.toggle('active');
-            });
-        });
-    </script>
-
-</body>
-</html>
+            <div class="
