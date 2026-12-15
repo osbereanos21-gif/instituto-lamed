@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Lamed | Ensino Teológico e Jurídico</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Link para o CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo-area">
+                <img src="img/logo lamed.png" alt="Instituto Lamed">
+            </a>
+            <nav class="nav-menu">
+                <a href="#formacao">Formação</a>
+                <a href="#autor">O Autor</a>
+                <a href="#cursos">Cursos</a>
+                <a href="#faq">Dúvidas</a>
+                <a href="#inscricao" class="btn-gold btn-gold-small">Inscrições Abertas →</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO + FORMULÁRIO -->
+    <section class="hero" id="inscricao">
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <span class="badge-pill">● Ensino Teológico, Jurídico e Proteção de Dados</span>
+                <h1>Cursos e Formação em <br><span class="gold-text">Teologia e Direito.</span></h1>
+                <p class="hero-subtitle">
+                    Transforme sua experiência e conhecimento em autoridade. Aprofunde sua formação com o método do Instituto Lamed, liderado pelo autor Luiz Flávio Curvelo de Jesus.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">✝</div>
+                        <div class="stat-text">
+                            <strong>Teologia</strong>
+                            <span>Logos & FAETEL</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⚖</div>
+                        <div class="stat-text">
+                            <strong>Direito & LGPD</strong>
+                            <span>Proteção de Dados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#cursos" class="btn-gold">Conheça os Cursos →</a>
+            </div>
+
+            <!-- CARD BRANCO (FORMULÁRIO) -->
+            <div class="form-card">
+                <span class="form-card-tag">INFORMAÇÕES E VITRINE</span>
+                <h2>Sua formação em outro nível</h2>
+                <p class="form-desc">Cadastre-se para receber novidades, materiais e acesso aos cursos do Instituto Lamed.</p>
+
+                <form onsubmit="event.preventDefault(); alert('Cadastro realizado! Em breve entraremos em contato.');">
+                    <div class="form-group">
+                        <label>Nome*</label>
+                        <input type="text" class="form-control" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Celular / WhatsApp*</label>
+                        <input type="tel" class="form-control" required placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" class="form-control" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Área de Interesse*</label>
+                        <select class="form-control" required>
+                            <option value="">Selecione</option>
+                            <option>Teologia Sistemática</option>
+                            <option>Hebraico Bíblico</option>
+                            <option>Direito e Proteção de Dados (LGPD)</option>
+                            <option>Propriedade Intelectual</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-gold">Quero receber informações →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: FORMAÇÃO E O AUTOR -->
+    <section class="modular-section" id="formacao">
+        <div class="container modular-grid">
+            <div class="modular-image-wrapper">
+                <!-- Usando a foto do autor que você colocou na pasta img -->
+                <img src="img/Luiz.jpeg" alt="Luiz Flávio Curvelo de Jesus" class="modular-image">
+                <div class="floating-location-badge">
+                    <div class="pin-circle">📍</div>
+                    <div>
+                        <strong>São Paulo - SP</strong>
+                        <span>Comunidade Jerusalém em Cristo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modular-content" id="autor">
+                <span class="tag-orange-gold">MÉTODO EXCLUSIVO DE ENSINO</span>
+                <h2>Formação avançada com flexibilidade para impulsionar sua trajetória</h2>
+                <p>
+                    <strong>Luiz Flávio Curvelo de Jesus</strong> desenvolve atividades ligadas ao ensino teológico, à atuação ministerial e à produção de textos sobre temas religiosos e jurídicos.
+                </p>
+                <p>
+                    Sua trajetória reúne Teologia, Hebraico Bíblico, História do Cristianismo, Propriedade Intelectual e Direito, com especial atenção à Proteção de Dados Pessoais.
+                </p>
+
+                <div class="mini-cards-grid">
+                    <div class="mini-card">
+                        <div class="mini-card-icon">📖</div>
+                        <h4>Graduação em Teologia</h4>
+                        <span>Logos (2015) e FAETEL</span>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-card-icon">⚖</div>
+                        <h4>Direito & Contábeis</h4>
+                        <span>Formação multidisciplinar</span>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-card-icon">🛡</div>
+                        <h4>Proteção de Dados</h4>
+                        <span>Privacidade e LGPD</span>
+                    </div>
+                </div>
+
+                <a href="#cursos" class="btn-dark-outline">Quero saber mais informações →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: LINHAS DE ATUAÇÃO / CURSOS -->
+    <section class="lines-section" id="cursos">
+        <div class="container">
+            <div class="center-header">
+                <span class="tag-orange-gold">CAMINHOS DE APRENDIZADO</span>
+                <h2>Nossas áreas de formação</h2>
+                <p>Escolha a área que mais se conecta ao seu propósito profissional e ministerial.</p>
+            </div>
+
+            <div class="lines-grid">
+                <!-- Card 1 -->
+                <div class="line-card">
+                    <div class="line-card-top" style="background-image: url('https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?auto=format&fit=crop&w=600&q=80');">
+                        <span class="line-badge">ÁREA 1</span>
+                        <div class="line-title-overlay">1. Teologia e Hebraico Bíblico</div>
+                    </div>
+                    <div class="line-card-body">
+                        <div class="line-focus">FOCO: COMPREENSÃO ORIGINAL DAS ESCRITURAS</div>
+                        <p>Estudo aprofundado das línguas originais, história do cristianismo e teologia sistemática para uma interpretação fiel e transformadora.</p>
+                        <div class="tags-area">
+                            <span class="tags-label">Competências e conexões:</span>
+                            <div class="tags-list">
+                                <span class="tag-pill">Teologia</span>
+                                <span class="tag-pill">Hebraico</span>
+                                <span class="tag-pill">História</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="line-card">
+                    <div class="line-card-top" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80');">
+                        <span class="line-badge">ÁREA 2</span>
+                        <div class="line-title-overlay">2. Direito e Proteção de Dados</div>
+                    </div>
+                    <div class="line-card-body">
+                        <div class="line-focus">FOCO: ÉTICA, LEI E SOCIEDADE</div>
+                        <p>Análise da intersecção entre o Direito, a fé e a sociedade moderna, com especial atenção à LGPD, privacidade e propriedade intelectual.</p>
+                        <div class="tags-area">
+                            <span class="tags-label">Competências e conexões:</span>
+                            <div class="tags-list">
+                                <span class="tag-pill">Direito</span>
+                                <span class="tag-pill">LGPD</span>
+                                <span class="tag-pill">Propriedade Intelectual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="line-card">
+                    <div class="line-card-top" style="background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80');">
+                        <span class="line-badge">ÁREA 3</span>
+                        <div class="line-title-overlay">3. Produção de Conteúdo e Ministério</div>
+                    </div>
+                    <div class="line-card-body">
+                        <div class="line-focus">FOCO: AUTORIDADE E COMUNICAÇÃO</div>
+                        <p>Capacitação para a produção de textos religiosos e jurídicos, atuação ministerial e criação de cursos e materiais digitais.</p>
+                        <div class="tags-area">
+                            <span class="tags-label">Competências e conexões:</span>
+                            <div class="tags-list">
+                                <span class="tag-pill">Ministério</span>
+                                <span class="tag-pill">Escrita</span>
+                                <span class="tag-pill">Cursos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: PERGUNTAS FREQUENTES (FAQ) -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="center-header">
+                <span class="tag-orange-gold">ESCLAREÇA SUAS DÚVIDAS</span>
+                <h2>Perguntas Frequentes</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <button class="faq-question">
+                        1. Quem é o autor responsável pelo Instituto Lamed?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        O autor é <strong>Luiz Flávio Curvelo de Jesus</strong>, graduado em Teologia (2015) pela Faculdade Logos, bacharel em Teologia pela FAETEL, com estudos em Direito, Ciências Contábeis, Hebraico Bíblico e Proteção de Dados.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        2. Como funciona o acesso aos cursos após a compra?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Após a confirmação da compra, o aluno recebe automaticamente login e senha exclusivos para acessar o Portal AVA (Ambiente Virtual de Aprendizagem) específico do curso adquirido.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        3. Preciso ter formação anterior em Teologia ou Direito?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Não. Os cursos foram estruturados para atender tanto iniciantes que desejam aprofundar conhecimentos quanto profissionais que buscam especialização ética e técnica.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        4. Como posso tirar dúvidas antes de me inscrever?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Basta preencher o formulário no topo da página ou entrar em contato pelos nossos canais oficiais. Nossa equipe responderá o mais breve possível.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: CTA FINAL -->
+    <section class="cta-dark">
+        <div class="container">
+            <h2>Sua próxima jornada começa agora.</h2>
+            <p>Conheça os cursos do Instituto Lamed e descubra qual área se conecta mais com a sua trajetória e propósito.</p>
+            <div class="cta-buttons">
+                <a href="#inscricao" class="btn-gold">Quero conhecer os cursos →</a>
+                <a href="https://wa.me/" target="_blank" class="btn-dark-outline">Fale com nossa equipe</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div>
+                <strong style="color: #fff;">INSTITUTO LAMED</strong> — © Todos os direitos reservados.
+            </div>
+            <div>
+                institutolamed.com.br | Autor: Luiz Flávio Curvelo de Jesus
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT SIMPLES PARA O FAQ -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
