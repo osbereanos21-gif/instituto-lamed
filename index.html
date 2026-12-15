@@ -798,14 +798,19 @@
 <body>
 
     <!-- HEADER COM VÍDEO DE CÉU/NUVENS E LOGO NO MESMO LUGAR -->
-    <header class="header">
-        <div class="header-top">
-            <!-- Vídeo de céu com nuvens -->
-            <video class="header-video" autoplay loop muted playsinline>
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-white-clouds-moving-in-a-blue-sky-1168-large.mp4" type="video/mp4">
+           <div class="header-top">
+            <!-- Vídeo de céu com nuvens (2 fontes para garantir) -->
+            <video class="header-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1600&q=80">
+                <source src="https://videos.pexels.com/video-files/2098989/2098989-hd_1920_1080_30fps.mp4" type="video/mp4">
+                <source src="https://cdn.coverr.co/videos/coverr-clouds-in-the-sky-1584/1080p.mp4" type="video/mp4">
             </video>
-            <!-- Overlay azul-marinho para contraste -->
+            <!-- Overlay azul translúcido para contraste -->
             <div class="header-overlay"></div>
+            
+            <a href="index.html" class="logo-area">
+                <img src="img/Logo 3D.png" alt="Instituto Lamed">
+            </a>
+        </div>
             
             <!-- Logo centralizada no mesmo lugar -->
             <a href="index.html" class="logo-area">
