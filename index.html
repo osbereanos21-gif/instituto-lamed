@@ -67,7 +67,6 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            /* Fallback azul profundo caso o vídeo demore */
             background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 50%, #0a192f 100%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.35);
             min-height: 150px;
@@ -87,6 +86,7 @@
             z-index: 0;
             opacity: 0.85;
             pointer-events: none;
+            display: block;
         }
 
         /* Overlay azul translúcido para dar contraste com a logo */
@@ -801,10 +801,16 @@
 
     <!-- HEADER COM VÍDEO ESPACO.MP4 -->
     <header class="header">
-        <div class="header-top">
-            <video class="header-video" autoplay loop muted playsinline>
+        <div class="header-top" id="videoContainer">
+            <video class="header-video" id="bgVideo" autoplay loop muted playsinline preload="auto">
                 <source src="img/espaco.mp4" type="video/mp4">
             </video>
+
+            <!-- Aviso discreto caso o vídeo não carregue -->
+            <div id="videoError" style="display:none; position:relative; z-index:3; background:rgba(212,175,55,0.92); color:#080f1e; padding:8px 18px; border-radius:8px; font-weight:700; margin-right:15px; font-size:0.85rem;">
+                ⚠️ Verifique se o arquivo está em <code>img/espaco.mp4</code>
+            </div>
+
             <div class="header-overlay"></div>
             
             <a href="index.html" class="logo-area">
@@ -1071,14 +1077,29 @@
         </div>
     </footer>
 
-    <!-- SCRIPT SIMPLES PARA O FAQ -->
+    <!-- SCRIPTS: FAQ + VERIFICAÇÃO DE VÍDEO -->
     <script>
+        // FAQ
         document.querySelectorAll('.faq-question').forEach(btn => {
             btn.addEventListener('click', () => {
                 const item = btn.parentElement;
                 item.classList.toggle('active');
             });
         });
+
+        // Verifica carregamento do vídeo
+        const video = document.getElementById('bgVideo');
+        const errorBox = document.getElementById('videoError');
+        if (video && errorBox) {
+            video.addEventListener('error', () => {
+                errorBox.style.display = 'inline-block';
+            });
+            setTimeout(() => {
+                if (video.readyState === 0) {
+                    errorBox.style.display = 'inline-block';
+                }
+            }, 2500);
+        }
     </script>
 
 </body>
